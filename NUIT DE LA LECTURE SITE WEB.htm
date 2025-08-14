@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NUIT DE LA LECTURE</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background-color: #fff;
+        color: #000;
+    }
+
+    /* Logo responsive */
+    .logo {
+        display: block;
+        margin: 30px auto 50px auto;
+        max-width: 90%;
+        height: auto;
+        background-color: white;
+        padding: 10px 0;
+    }
+
+    /* Boutons */
+    .btn-container {
+        margin: 20px auto;
+    }
+    button {
+        font-size: clamp(1.8rem, 2.5vw, 2.5rem);
+        padding: 15px 40px;
+        background: linear-gradient(90deg, #add8e6, #1e90ff);
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+        color: white;
+        font-weight: 700;
+        box-shadow: 0 4px 8px rgba(30, 144, 255, 0.4);
+        margin: 20px auto;
+        display: inline-block;
+    }
+    button:hover {
+        background: linear-gradient(90deg, #1e90ff, #104e8b);
+        box-shadow: 0 6px 12px rgba(16, 78, 139, 0.6);
+    }
+
+    /* Titres & textes */
+    .text {
+        font-size: clamp(1.8rem, 3vw, 2.5rem);
+        margin: 20px auto;
+        max-width: 800px;
+        font-weight: 900;
+    }
+    .texte {
+        font-size: clamp(1rem, 2vw, 1.5rem);
+        margin: 20px auto 30px auto;
+        max-width: 600px;
+        font-weight: 600;
+        line-height: 1.5;
+        position: relative;
+        padding-left: 30px;
+        text-align: left;
+        opacity: 0;
+        transform: translateY(10px);
+        transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    #horaires p::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 15px;
+        height: 15px;
+        border-radius: 50%;
+    }
+    #horaires p:nth-child(1)::before { background-color: #e74c3c; }
+    #horaires p:nth-child(2)::before { background-color: #3498db; }
+    #horaires p:nth-child(3)::before { background-color: #f1c40f; }
+    #horaires p:nth-child(4)::before { background-color: #2ecc71; }
+    #horaires p:nth-child(5)::before { background-color: #9b59b6; }
+
+    /* Groupes */
+    #groupes-container {
+        display: none;
+        max-width: 900px;
+        margin: 30px auto;
+        text-align: left;
+        padding: 0 20px;
+    }
+    #groupes-container h2 {
+        font-size: clamp(1.8rem, 3vw, 2.5rem);
+        margin-bottom: 20px;
+        font-weight: 900;
+        text-align: center;
+    }
+    .groupe {
+        margin-bottom: 25px;
+        position: relative;
+        padding-left: 30px;
+    }
+    .groupe h3 {
+        font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+        margin-bottom: 10px;
+        font-weight: 700;
+    }
+    .groupe::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 15px;
+        height: 15px;
+        border-radius: 50%;
+    }
+    #groupe1::before { background-color: #e74c3c; }
+    #groupe1 h3 { color: #e74c3c; }
+
+    #groupe2::before { background-color: #3498db; }
+    #groupe2 h3 { color: #3498db; }
+
+    #groupe3::before { background-color: #f1c40f; }
+    #groupe3 h3 { color: #f1c40f; }
+
+    #groupe4::before { background-color: #2ecc71; }
+    #groupe4 h3 { color: #2ecc71; }
+
+    .groupe ul {
+        list-style: disc inside;
+        font-size: clamp(1rem, 2vw, 1.3rem);
+        padding-left: 15px;
+        line-height: 1.4;
+        margin-top: 0;
+    }
+</style>
+</head>
+<body>
+
+<!-- Logo -->
+<img class="logo" src="NUIT%20DE%20LA%20LECTURE%20SITE%20WEB_fichiers/nuit-de-la-lecture-logo.png" alt="Logo Nuit de la lecture">
+
+<!-- Premier bouton -->
+<div class="btn-container">
+  <button id="btn-continuer">Continuer</button>
+</div>
+
+<p id="texte-titre" class="text" style="display:none">Voici le déroulé de la soirée !</p>
+
+<div id="horaires">
+  <p class="texte" style="display:none">16h : Arrivée des élèves au CDI.</p>
+  <p class="texte" style="display:none">16h15 : Goûter et présentation de la nuit de la lecture.</p>
+  <p class="texte" style="display:none">17h-20h : Activités en groupe (voir les groupes ci-dessous).</p>
+  <p class="texte" style="display:none">20h : Spectacle Salle POLYVALENTE.</p>
+  <p class="texte" style="display:none">21h : Fin de la soirée.</p>
+</div>
+
+<div class="btn-container" style="display:none;" id="container-btn-groupes">
+  <button id="btn-groupes">Afficher les groupes</button>
+</div>
+
+<div id="groupes-container">
+  <h2>Voici les différents groupes</h2>
+  <div class="groupe" id="groupe1"><h3>Groupe 1 :</h3><ul></ul></div>
+  <div class="groupe" id="groupe2"><h3>Groupe 2 :</h3><ul></ul></div>
+  <div class="groupe" id="groupe3"><h3>Groupe 3 :</h3><ul></ul></div>
+  <div class="groupe" id="groupe4"><h3>Groupe 4 :</h3><ul></ul></div>
+</div>
+
+<script>
+const btnContinuer = document.getElementById('btn-continuer');
+const btnGroupes = document.getElementById('btn-groupes');
+const texteTitre = document.getElementById('texte-titre');
+const horaires = document.querySelectorAll('#horaires .texte');
+const groupesContainer = document.getElementById('groupes-container');
+const containerBtnGroupes = document.getElementById('container-btn-groupes');
+
+// Exemple de tableau d'élèves (à remplacer par de vrais noms)
+const groupes = [
+    ["Alice", "Bob", "Charlie", "David", "Eva", "Félix", "Gina", "Hugo", "Inès", "Julien"],
+    ["Kévin", "Léa", "Malo", "Nina", "Oscar", "Paul", "Quentin", "Rita", "Sam", "Théo"],
+    ["Ugo", "Violette", "William", "Xavier", "Yasmine", "Zach", "Alicia", "Benoît", "Camille", "Dylan"],
+    ["Elisa", "Florian", "Gabriel", "Héloïse", "Ismaël", "Jade", "Karim", "Luna", "Mathis", "Noémie"]
+];
+
+// Affichage progressif des horaires
+btnContinuer.addEventListener('click', () => {
+    texteTitre.style.display = 'block';
+    let delay = 0;
+    horaires.forEach((p, index) => {
+        setTimeout(() => {
+            p.style.display = 'block';
+            requestAnimationFrame(() => p.classList.add('visible'));
+            if (index === horaires.length - 1) {
+                containerBtnGroupes.style.display = 'block';
+            }
+        }, delay);
+        delay += 400;
+    });
+    btnContinuer.style.display = 'none';
+});
+
+// Afficher / masquer les groupes
+btnGroupes.addEventListener('click', () => {
+    if (groupesContainer.style.display === 'block') {
+        groupesContainer.style.display = 'none';
+        btnGroupes.textContent = 'Afficher les groupes';
+    } else {
+        remplirGroupes();
+        groupesContainer.style.display = 'block';
+        btnGroupes.textContent = 'Masquer les groupes';
+    }
+});
+
+function remplirGroupes() {
+    groupes.forEach((groupe, index) => {
+        const ul = document.querySelector(`#groupe${index + 1} ul`);
+        ul.innerHTML = '';
+        groupe.forEach(eleve => {
+            const li = document.createElement('li');
+            li.textContent = eleve;
+            ul.appendChild(li);
+        });
+    });
+}
+</script>
+
+</body></html>
